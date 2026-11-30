@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="inventario.controller.ProductoFormController" prefWidth="400" spacing="8"
+      styleClass="dialog-pane-custom">
+    <padding>
+        <Insets top="24" right="26" bottom="24" left="26"/>
+    </padding>
+    <Label fx:id="lblTitulo" text="Registrar producto" styleClass="title"/>
+    <Label text="Completa los datos del producto." styleClass="subtitle"/>
+    <Region prefHeight="8"/>
+    <Label text="Nombre" styleClass="field-label"/>
+    <TextField fx:id="txtNombre" promptText="Ej: Teclado mecánico"/>
+    <HBox spacing="12">
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Precio" styleClass="field-label"/>
+            <TextField fx:id="txtPrecio" promptText="Ej: 29990"/>
+        </VBox>
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Stock" styleClass="field-label"/>
+            <TextField fx:id="txtStock" promptText="Ej: 15"/>
+        </VBox>
+    </HBox>
+    <Label text="Tipo" styleClass="field-label"/>
+    <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione el tipo"/>
+    <Label text="Categoría" styleClass="field-label"/>
+    <ComboBox fx:id="cmbCategoria" maxWidth="Infinity" promptText="Seleccione la categoría"/>
+    <Region prefHeight="10"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button onAction="#cancelar" text="Cancelar" styleClass="btn-ghost"/>
+        <Button fx:id="btnGuardar" onAction="#guardar" text="Registrar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>
