@@ -1,0 +1,23 @@
+digraph ER {
+  rankdir=LR; bgcolor="white"; nodesep=1.2;
+  node [shape=plaintext fontname="Helvetica"];
+  edge [fontname="Helvetica" fontsize=11];
+  categoria [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD COLSPAN="3" BGCOLOR="#4f46e5"><FONT COLOR="white"><B>CATEGORIA</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT" PORT="id">id_categoria</TD><TD ALIGN="LEFT">INT AUTO_INCREMENT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">nombre</TD><TD ALIGN="LEFT">VARCHAR(80) NOT NULL</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">descripcion</TD><TD ALIGN="LEFT">VARCHAR(200)</TD></TR>
+    </TABLE>>];
+  producto [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD COLSPAN="3" BGCOLOR="#4f46e5"><FONT COLOR="white"><B>PRODUCTO</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id_producto</TD><TD ALIGN="LEFT">INT AUTO_INCREMENT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">nombre</TD><TD ALIGN="LEFT">VARCHAR(100) NOT NULL</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">precio</TD><TD ALIGN="LEFT">DECIMAL(10,2) NOT NULL</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">stock</TD><TD ALIGN="LEFT">INT NOT NULL</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">tipo</TD><TD ALIGN="LEFT">VARCHAR(20) NOT NULL</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT" PORT="fk">id_categoria</TD><TD ALIGN="LEFT">INT NOT NULL</TD></TR>
+    </TABLE>>];
+  categoria:id -> producto:fk [dir=both arrowtail=teeodot arrowhead=crowodot label="1 : N  (contiene)"];
+}
